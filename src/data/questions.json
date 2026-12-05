@@ -1,0 +1,285 @@
+{
+  "topics": [
+    {
+      "id": "python-operators-strings",
+      "level": 1,
+      "title": "Python Shell, Operators & Strings",
+      "slug": "operators-strings",
+      "badge": "Hatchling",
+      "description": "Get comfortable with Python's interactive shell, arithmetic operators, and working with text strings.",
+      "setupCode": "from pyquest import binder\nbinder.bind(globals())\n\nprint(\"Setup complete! You're ready to start question 0.\")",
+      "setupOutput": "Setup complete! You're ready to start question 0.",
+      "intro": "# Python Shell, Operators & Strings\n\nWelcome to your first NohmCode notebook! 🐍\n\nIn this exercise set you will practice using Python's arithmetic operators and string operations. Every task is hands-on — you will write real Python code and get instant feedback.\n\n### How this works\n1. Run the **Setup** cell first.\n2. Read each question's description.\n3. Write your answer in the code cell.\n4. Call `q0.check()` to see if you got it right.\n5. Use `q0.hint()` or `q0.solution()` whenever you're stuck.\n\nLet's go! 🚀",
+      "questions": [
+        {
+          "id": "ops-strings-00",
+          "index": 0,
+          "varName": "q0",
+          "stage": "warmup",
+          "difficulty": 1,
+          "type": "code",
+          "title": "Pizza Slices",
+          "story": "You ordered 3 pizzas. Each pizza has 8 slices. How many slices do you have in total?",
+          "description": "## Question 0 — Pizza Slices 🍕\n\nYou ordered **3 pizzas**, each with **8 slices**.\n\nCreate a variable called `total_slices` that holds the total number of slices.\n\n```python\n# Example:\n# total_slices = ???\n```",
+          "starter": "# Calculate the total number of pizza slices\ntotal_slices = ____",
+          "validationType": "variable",
+          "variableName": "total_slices",
+          "expectedValue": 24,
+          "tests": [
+            { "description": "total_slices equals 24", "expected": 24 }
+          ],
+          "hints": [
+            "🤔 You have 3 pizzas and each has 8 slices. Think about which operator combines totals.",
+            "💡 Multiplication in Python uses the `*` symbol. Try `3 * 8`.",
+            "🔑 Almost there: `total_slices = 3 * 8`"
+          ],
+          "solution": "total_slices = 3 * 8",
+          "explanation": "`3 * 8` multiplies the number of pizzas by slices per pizza. Python uses `*` for multiplication, not `×`. The result is stored in the variable `total_slices`."
+        },
+        {
+          "id": "ops-strings-01",
+          "index": 1,
+          "varName": "q1",
+          "stage": "warmup",
+          "difficulty": 1,
+          "type": "code",
+          "title": "Candy Split",
+          "story": "You collected 45 Halloween candies to split equally among 5 friends.",
+          "description": "## Question 1 — Candy Split 🍬\n\nYou collected **45 Halloween candies** and want to split them **equally among 5 friends**.\n\nCreate a variable `each_gets` that holds how many candies each friend receives.\n\n> ⚠️ Each friend must get a **whole number** of candies — use integer division.",
+          "starter": "# How many candies does each friend get?\neach_gets = ____",
+          "validationType": "variable",
+          "variableName": "each_gets",
+          "expectedValue": 9,
+          "tests": [
+            { "description": "each_gets equals 9", "expected": 9 }
+          ],
+          "hints": [
+            "🤔 You need to divide 45 by 5. Which Python operator divides numbers?",
+            "💡 Python has two division operators: `/` gives a float (9.0) and `//` gives an integer (9). You want a whole number.",
+            "🔑 Use integer division: `each_gets = 45 // 5`"
+          ],
+          "solution": "each_gets = 45 // 5",
+          "explanation": "`//` is the **floor division** operator in Python. It divides and rounds down to the nearest whole number. `45 // 5` gives `9`, not `9.0`."
+        },
+        {
+          "id": "ops-strings-02",
+          "index": 2,
+          "varName": "q2",
+          "stage": "warmup",
+          "difficulty": 1,
+          "type": "code",
+          "title": "Leftovers",
+          "story": "After splitting 47 candies among 5 friends, how many are left over?",
+          "description": "## Question 2 — Leftovers 🍬\n\nYou have **47 candies** to split among **5 friends**.\n\nCreate a variable `leftovers` containing the number of candies **left over** after the split.",
+          "starter": "# How many candies are left over?\nleftovers = ____",
+          "validationType": "variable",
+          "variableName": "leftovers",
+          "expectedValue": 2,
+          "tests": [
+            { "description": "leftovers equals 2", "expected": 2 }
+          ],
+          "hints": [
+            "🤔 This is about remainder, not division. Python has a special operator for this.",
+            "💡 The `%` symbol is the **modulo** operator — it gives the remainder of a division.",
+            "🔑 `leftovers = 47 % 5` gives the remainder when 47 is divided by 5."
+          ],
+          "solution": "leftovers = 47 % 5",
+          "explanation": "The `%` (modulo) operator returns the **remainder** after division. `47 ÷ 5 = 9` with `2` left over, so `47 % 5 == 2`."
+        },
+        {
+          "id": "ops-strings-03",
+          "index": 3,
+          "varName": "q3",
+          "stage": "core",
+          "difficulty": 1,
+          "type": "code",
+          "title": "Greeting Builder",
+          "story": "Build a personalised greeting string using string concatenation.",
+          "description": "## Question 3 — Greeting Builder 👋\n\nCreate a variable `greeting` that holds the string `\"Hello, Python!\"`.\n\nYou **must** build it by concatenating two strings:\n- `\"Hello, \"` and `\"Python!\"`\n\nDo not type the full string directly.",
+          "starter": "# Build the greeting by joining two strings\ngreeting = ____ + ____",
+          "validationType": "variable",
+          "variableName": "greeting",
+          "expectedValue": "Hello, Python!",
+          "tests": [
+            { "description": "greeting equals \"Hello, Python!\"", "expected": "Hello, Python!" }
+          ],
+          "hints": [
+            "🤔 String concatenation uses the `+` operator, just like addition.",
+            "💡 `\"Hello, \" + \"Python!\"` joins the two strings together.",
+            "🔑 `greeting = \"Hello, \" + \"Python!\"`"
+          ],
+          "solution": "greeting = \"Hello, \" + \"Python!\"",
+          "explanation": "The `+` operator **concatenates** (joins) strings in Python. `\"Hello, \" + \"Python!\"` produces `\"Hello, Python!\"`."
+        },
+        {
+          "id": "ops-strings-04",
+          "index": 4,
+          "varName": "q4",
+          "stage": "core",
+          "difficulty": 1,
+          "type": "code",
+          "title": "String Repeat",
+          "story": "Repeat a string multiple times using the * operator.",
+          "description": "## Question 4 — String Repeat 🔁\n\nCreate a variable `cheer` that holds `\"Go! Go! Go! \"`.\n\nYou must produce it by **repeating** the string `\"Go! \"` exactly **3 times** using the `*` operator.",
+          "starter": "# Repeat the string 3 times\ncheer = ____",
+          "validationType": "variable",
+          "variableName": "cheer",
+          "expectedValue": "Go! Go! Go! ",
+          "tests": [
+            { "description": "cheer equals \"Go! Go! Go! \"", "expected": "Go! Go! Go! " }
+          ],
+          "hints": [
+            "🤔 Python's `*` operator works on strings too, not just numbers.",
+            "💡 `\"abc\" * 3` produces `\"abcabcabc\"`.",
+            "🔑 `cheer = \"Go! \" * 3`"
+          ],
+          "solution": "cheer = \"Go! \" * 3",
+          "explanation": "The `*` operator **repeats** a string. `\"Go! \" * 3` produces `\"Go! Go! Go! \"`. This is called **string repetition**."
+        },
+        {
+          "id": "ops-strings-05",
+          "index": 5,
+          "varName": "q5",
+          "stage": "core",
+          "difficulty": 2,
+          "type": "predict",
+          "title": "Floating Point Surprise",
+          "story": "Python's floating-point arithmetic can surprise even experienced programmers.",
+          "description": "## Question 5 — Floating Point Surprise 😲\n\nWhat does this code print?\n\n```python\nprint(0.1 + 0.2 == 0.3)\n```\n\nStore your prediction in the variable `my_prediction` as either `True` or `False`.",
+          "starter": "# What does Python print for: 0.1 + 0.2 == 0.3 ?\nmy_prediction = ____",
+          "validationType": "variable",
+          "variableName": "my_prediction",
+          "expectedValue": false,
+          "tests": [
+            { "description": "my_prediction is False", "expected": false }
+          ],
+          "hints": [
+            "🤔 This is one of Python's famous surprises. Try running `print(0.1 + 0.2)` in a cell first.",
+            "💡 Computers store decimal numbers in binary. `0.1 + 0.2` produces `0.30000000000000004`, not `0.3`.",
+            "🔑 `my_prediction = False` — the comparison returns `False` because of floating-point rounding."
+          ],
+          "solution": "my_prediction = False",
+          "explanation": "Computers represent numbers in **binary (base 2)**. Decimal fractions like `0.1` cannot be stored exactly, causing tiny rounding errors. `0.1 + 0.2` is actually `0.30000000000000004`. Use `round()` or `math.isclose()` when comparing floats."
+        },
+        {
+          "id": "ops-strings-06",
+          "index": 6,
+          "varName": "q6",
+          "stage": "core",
+          "difficulty": 2,
+          "type": "bugfix",
+          "title": "Broken Calculator",
+          "story": "Fix the bug in a simple tip calculator.",
+          "description": "## Question 6 — Broken Calculator 🐛\n\nThe code below should calculate a **15% tip** on a `$40` meal, but it has **one bug**.\n\n```python\nmeal_cost = 40\ntip_percent = 15\ntip_amount = meal_cost * tip_percent\nprint(tip_amount)\n```\n\nFix the bug and store the correct tip in `tip_amount`.",
+          "starter": "meal_cost = 40\ntip_percent = 15\n# Fix the bug on the next line\ntip_amount = meal_cost * tip_percent\nprint(tip_amount)",
+          "validationType": "variable",
+          "variableName": "tip_amount",
+          "expectedValue": 6.0,
+          "tests": [
+            { "description": "tip_amount equals 6.0", "expected": 6.0 }
+          ],
+          "hints": [
+            "🤔 The bug is in the calculation of `tip_amount`. 15% of 40 should be 6, not 600.",
+            "💡 To convert a percentage to a decimal, divide by 100. So 15% = 0.15.",
+            "🔑 `tip_amount = meal_cost * (tip_percent / 100)`"
+          ],
+          "solution": "meal_cost = 40\ntip_percent = 15\ntip_amount = meal_cost * (tip_percent / 100)\nprint(tip_amount)",
+          "explanation": "To apply a percentage, you must divide by 100 first. `tip_percent / 100` converts 15 into 0.15, and `40 * 0.15 = 6.0`."
+        },
+        {
+          "id": "ops-strings-07",
+          "index": 7,
+          "varName": "q7",
+          "stage": "stretch",
+          "difficulty": 2,
+          "type": "code",
+          "title": "Power Up",
+          "story": "Calculate the area of a square and the volume of a cube using the exponent operator.",
+          "description": "## Question 7 — Power Up ⚡\n\nA square has a side of **7 units**. A cube has a side of **4 units**.\n\nCreate:\n- `square_area` — the area of the square (side²)\n- `cube_volume` — the volume of the cube (side³)\n\nUse Python's **exponent operator** `**`.",
+          "starter": "side_square = 7\nside_cube = 4\n\nsquare_area = ____\ncube_volume = ____",
+          "validationType": "multi_variable",
+          "variables": [
+            { "name": "square_area", "expected": 49 },
+            { "name": "cube_volume", "expected": 64 }
+          ],
+          "tests": [
+            { "description": "square_area equals 49", "varName": "square_area", "expected": 49 },
+            { "description": "cube_volume equals 64", "varName": "cube_volume", "expected": 64 }
+          ],
+          "hints": [
+            "🤔 Python uses `**` for exponentiation. `2 ** 3` means 2 to the power of 3.",
+            "💡 Area of a square is side × side = side². Volume of a cube is side × side × side = side³.",
+            "🔑 `square_area = side_square ** 2` and `cube_volume = side_cube ** 3`"
+          ],
+          "solution": "side_square = 7\nside_cube = 4\nsquare_area = side_square ** 2\ncube_volume = side_cube ** 3",
+          "explanation": "The `**` operator raises a number to a power. `7 ** 2 = 49` (7 squared) and `4 ** 3 = 64` (4 cubed)."
+        },
+        {
+          "id": "ops-strings-08",
+          "index": 8,
+          "varName": "q8",
+          "stage": "stretch",
+          "difficulty": 3,
+          "type": "code",
+          "title": "String Stats",
+          "story": "Analyze a string using built-in Python functions.",
+          "description": "## Question 8 — String Stats 📊\n\nGiven the string `sentence = \"the quick brown fox\"`:\n\nCreate:\n- `char_count` — total number of characters (including spaces)\n- `upper_sentence` — the sentence in ALL CAPS\n- `word_count` — number of words in the sentence\n\nUse only built-in Python functions — no imports needed.",
+          "starter": "sentence = \"the quick brown fox\"\n\nchar_count = ____\nupper_sentence = ____\nword_count = ____",
+          "validationType": "multi_variable",
+          "variables": [
+            { "name": "char_count", "expected": 19 },
+            { "name": "upper_sentence", "expected": "THE QUICK BROWN FOX" },
+            { "name": "word_count", "expected": 4 }
+          ],
+          "tests": [
+            { "description": "char_count equals 19", "varName": "char_count", "expected": 19 },
+            { "description": "upper_sentence equals \"THE QUICK BROWN FOX\"", "varName": "upper_sentence", "expected": "THE QUICK BROWN FOX" },
+            { "description": "word_count equals 4", "varName": "word_count", "expected": 4 }
+          ],
+          "hints": [
+            "🤔 Python has a built-in function `len()` that counts characters. Strings have methods like `.upper()` and `.split()`.",
+            "💡 `len(sentence)` counts characters. `sentence.upper()` converts to uppercase. `sentence.split()` splits into a list of words — then use `len()` on that list.",
+            "🔑 `char_count = len(sentence)`, `upper_sentence = sentence.upper()`, `word_count = len(sentence.split())`"
+          ],
+          "solution": "sentence = \"the quick brown fox\"\nchar_count = len(sentence)\nupper_sentence = sentence.upper()\nword_count = len(sentence.split())",
+          "explanation": "`len()` counts items (characters in a string, elements in a list). `.upper()` returns a new string in uppercase. `.split()` splits a string by whitespace and returns a list — `len()` of that list gives the word count."
+        },
+        {
+          "id": "ops-strings-09",
+          "index": 9,
+          "varName": "q9",
+          "stage": "trap",
+          "difficulty": 3,
+          "type": "predict",
+          "title": "String Times Number",
+          "story": "What happens when you multiply a string by a number?",
+          "description": "## Question 9 — The Trap 🪤\n\nWhat is the value of `result` after this code runs?\n\n```python\nresult = \"5\" * 3\n```\n\nStore your answer in `my_answer`. Be careful — is `\"5\"` a number or a string?",
+          "starter": "# What is the value of \"5\" * 3 ?\n# Options: 15, \"555\", \"15\", Error\n# Assign your answer (as a string) to my_answer\nmy_answer = ____",
+          "validationType": "variable",
+          "variableName": "my_answer",
+          "expectedValue": "555",
+          "tests": [
+            { "description": "my_answer equals \"555\"", "expected": "555" }
+          ],
+          "hints": [
+            "🤔 Look carefully at `\"5\"` — it has quotes around it. That makes it a string, not a number.",
+            "💡 Multiplying a string by a number **repeats** the string. Remember Question 4?",
+            "🔑 `\"5\" * 3` repeats the string `\"5\"` three times, giving `\"555\"`. So `my_answer = \"555\"`."
+          ],
+          "solution": "my_answer = \"555\"",
+          "explanation": "This is a classic Python trap! `\"5\"` in quotes is a **string**, not an integer. Multiplying a string repeats it: `\"5\" * 3` → `\"555\"`. To get `15`, you'd need `int(\"5\") * 3` or `5 * 3` (no quotes)."
+        }
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "First Steps",
+      "badge": "Hatchling",
+      "color": "#6366F1",
+      "topics": ["python-operators-strings"]
+    }
+  ]
+}
+

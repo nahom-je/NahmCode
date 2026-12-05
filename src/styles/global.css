@@ -1,0 +1,145 @@
+/* ============================================================
+   global.css — Dark theme · NohmCode
+   Colors match the logo: Python blue, gold, black
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── CSS Custom Properties ── */
+:root {
+  /* ─ Core palette from the NohmCode logo ─ */
+  --blue-bright:  #3B9EFF;     /* Python logo blue highlight */
+  --blue-mid:     #1565C0;     /* Python snake deep blue */
+  --blue-glow:    #2196F3;     /* button / accent */
+  --gold:         #FFD43B;     /* Python snake gold */
+  --gold-soft:    #F7B731;
+
+  /* ─ Background layers (black → near-black → dark gray) ─ */
+  --bg-base:      #000000;     /* page background */
+  --bg-surface:   #0A0A0A;     /* cards, panels */
+  --bg-elevated:  #111111;     /* code cells, inputs */
+  --bg-hover:     #1A1A1A;     /* hover states */
+  --bg-border:    rgba(255,255,255,0.06);
+  --bg-border-md: rgba(255,255,255,0.10);
+  --bg-border-hi: rgba(59,158,255,0.30);   /* blue glow border */
+
+  /* ─ Text ─ */
+  --text-primary:   #F0F0F0;
+  --text-secondary: #8B8B8B;
+  --text-muted:     #555555;
+  --text-code:      #A5D6FF;    /* code identifiers — light blue */
+  --text-link:      var(--blue-bright);
+
+  /* ─ Semantic ─ */
+  --correct-bg:     rgba(34,197,94,0.08);
+  --correct-border: rgba(34,197,94,0.30);
+  --correct-text:   #4ADE80;
+  --incorrect-bg:   rgba(239,68,68,0.08);
+  --incorrect-border:rgba(239,68,68,0.28);
+  --incorrect-text: #F87171;
+  --hint-bg:        rgba(255,212,59,0.06);
+  --hint-border:    rgba(255,212,59,0.25);
+  --hint-text:      #FFD43B;
+  --solution-bg:    rgba(139,92,246,0.07);
+  --solution-border:rgba(139,92,246,0.28);
+
+  /* ─ Layout ─ */
+  --notebook-max-width: 960px;
+  --notebook-padding:   28px;
+
+  /* ─ Typography ─ */
+  --font-ui:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ─ Transitions ─ */
+  --t-fast: 120ms ease;
+  --t-base: 200ms ease;
+
+  /* ─ Shadows ─ */
+  --shadow-sm:   0 1px 2px rgba(0,0,0,0.6);
+  --shadow-md:   0 4px 12px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 20px rgba(33,150,243,0.15);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,h5,h6 { font-weight: 700; line-height: 1.25; color: var(--text-primary); }
+p { color: var(--text-secondary); line-height: 1.7; }
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--font-code); }
+code {
+  background: rgba(165,214,255,0.08);
+  color: var(--text-code);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(165,214,255,0.12);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3A3A3A; }
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2px solid var(--blue-bright);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Prose (markdown content) ── */
+.prose { max-width: 68ch; }
+.prose h1 { font-size: 1.7rem; margin-bottom: 0.8rem; color: #fff; }
+.prose h2 { font-size: 1.35rem; margin: 1.3rem 0 0.6rem; color: #fff; }
+.prose h3 { font-size: 1.1rem;  margin: 1rem 0 0.5rem; color: var(--text-primary); }
+.prose h4 { font-size: 1rem;   margin: 0.8rem 0 0.4rem; color: var(--text-primary); }
+.prose p  { margin-bottom: 0.75rem; color: var(--text-secondary); }
+.prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+.prose li { margin-bottom: 0.25rem; color: var(--text-secondary); }
+.prose strong { color: var(--text-primary); font-weight: 600; }
+.prose em { color: var(--text-secondary); }
+.prose blockquote {
+  border-left: 3px solid var(--blue-bright);
+  padding: 10px 16px;
+  background: rgba(59,158,255,0.06);
+  border-radius: 0 6px 6px 0;
+  margin: 0.8rem 0;
+}
+.prose blockquote p { color: #94B8D4; margin: 0; }
+.prose code {
+  background: rgba(165,214,255,0.08);
+  color: var(--text-code);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(165,214,255,0.12);
+}
+.prose pre {
+  background: var(--bg-elevated);
+  border: 1px solid var(--bg-border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+.prose pre code { background: none; border: none; color: var(--text-primary); padding: 0; }
+.prose hr { border: none; border-top: 1px solid var(--bg-border); margin: 1.5rem 0; }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

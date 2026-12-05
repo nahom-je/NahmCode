@@ -1,0 +1,94 @@
+/* ============================================================
+   notebook-stage2.css — Pyodide loader, status pill (dark theme)
+   ============================================================ */
+
+/* ── Pyodide loading banner ── */
+.pyodide-loader-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(0,0,0,0.96);
+  border-bottom: 1px solid rgba(59,158,255,0.2);
+  backdrop-filter: blur(16px);
+}
+
+.pyodide-loader-inner {
+  max-width: var(--notebook-max-width);
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pyodide-spinner {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.pyodide-spinner-ring {
+  display: block;
+  width: 22px; height: 22px;
+  border: 2.5px solid rgba(59,158,255,0.15);
+  border-top-color: var(--blue-bright);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+
+.pyodide-loader-text { flex: 1; }
+.pyodide-loader-message { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin: 0 0 2px; }
+.pyodide-loader-sub    { font-size: 0.72rem; color: var(--text-muted); margin: 0; }
+
+/* ── Error banner ── */
+.pyodide-error-banner {
+  background: rgba(239,68,68,0.06);
+  border-bottom: 1px solid rgba(239,68,68,0.2);
+  color: #F87171;
+  padding: 12px 28px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.retry-btn {
+  background: rgba(239,68,68,0.15);
+  color: #F87171;
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: background var(--t-fast);
+}
+.retry-btn:hover { background: rgba(239,68,68,0.25); }
+
+/* ── Python status pill ── */
+.python-status-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.02em;
+  border: 1px solid;
+}
+
+.pill-idle    { background: rgba(255,255,255,0.03); color: #444; border-color: rgba(255,255,255,0.06); }
+.pill-loading { background: rgba(59,158,255,0.08);  color: var(--blue-bright); border-color: rgba(59,158,255,0.2); animation: pulse 1.4s ease-in-out infinite; }
+.pill-ready   { background: rgba(34,197,94,0.08);   color: #4ADE80; border-color: rgba(34,197,94,0.2); }
+.pill-running { background: rgba(255,212,59,0.08);  color: #FFD43B; border-color: rgba(255,212,59,0.2); }
+.pill-error   { background: rgba(239,68,68,0.08);   color: #F87171; border-color: rgba(239,68,68,0.2); }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* Offset body when loader banner is visible */
+.notebook-container:has(.pyodide-loader-banner) .notebook-header { top: 57px; }
+.notebook-container:has(.pyodide-loader-banner) .notebook-body  { padding-top: 90px; }
